@@ -1,0 +1,15 @@
+[Unit]
+Description=Package for wit imu device
+After=network.target
+
+[Service]
+Type=simple
+User=root
+ExecStart=/usr/bin/bash /opt/ros/humble/share/wit_imu_driver/launch/wit_imu_driver.sh
+ExecStop=/usr/bin/killall -INT wit_imu_node
+KillSignal=SIGINT
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

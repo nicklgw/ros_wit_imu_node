@@ -149,9 +149,9 @@ public:
             {
                 co_gravity_ = node_->get_parameter("gravity").as_double();
                 
-                pub_imu_ = node_->create_publisher<imu_msg>("data_raw", 10);
-                pub_temp_ = node_->create_publisher<temp_msg>("temperature", 10);
-                pub_mag_ = node_->create_publisher<mag_msg>("mag", 10);
+                pub_imu_ = node_->create_publisher<imu_msg>("/imu/data", 10);
+                pub_temp_ = node_->create_publisher<temp_msg>("/imu/temperature", 10);
+                pub_mag_ = node_->create_publisher<mag_msg>("/imu/mag", 10);
                 ptr_imu_ = std::make_shared<Wt901c>(co_gravity_);
 
                 std::function<void(const trigger::Request::SharedPtr, const trigger::Response::SharedPtr)> callback = \
@@ -160,28 +160,28 @@ public:
                     TrgState::YAWCLR,
                     std::placeholders::_1,
                     std::placeholders::_2);
-                srv_trg_yaw_clr_ = node_->create_service<trigger>("trigger_yaw_clear", callback);
+                srv_trg_yaw_clr_ = node_->create_service<trigger>("/imu/trigger_yaw_clear", callback);
 
                 callback = std::bind(&WitImuDriver::cbSrvTrgCommand, 
                                      this,
                                      TrgState::ACCCAL,
                                      std::placeholders::_1,
                                      std::placeholders::_2);
-                srv_trg_acc_cal_ = node_->create_service<trigger>("trigger_acc_calibration", callback);
+                srv_trg_acc_cal_ = node_->create_service<trigger>("/imu/trigger_acc_calibration", callback);
 
                 callback = std::bind(&WitImuDriver::cbSrvTrgCommand, 
                                      this,
                                      TrgState::MAGCAL,
                                      std::placeholders::_1,
                                      std::placeholders::_2);
-                srv_trg_mag_cal_ = node_->create_service<trigger>("trigger_mag_calibration", callback);
+                srv_trg_mag_cal_ = node_->create_service<trigger>("/imu/trigger_mag_calibration", callback);
 
                 callback = std::bind(&WitImuDriver::cbSrvTrgCommand, 
                                      this,
                                      TrgState::EXICAL,
                                      std::placeholders::_1,
                                      std::placeholders::_2);
-                srv_trg_exit_cal_ = node_->create_service<trigger>("trigger_exit_calibration", callback);
+                srv_trg_exit_cal_ = node_->create_service<trigger>("/imu/trigger_exit_calibration", callback);
             }
             break;
 
